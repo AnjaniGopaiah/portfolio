@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anjani Gopaiah Gali</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f0f1a;color:#f1f1f5;line-height:1.6}
+nav{position:fixed;top:0;width:100%;background:rgba(15,15,26,0.95);border-bottom:1px solid #2a2a40;z-index:999;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.1rem;background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul li a{text-decoration:none;color:#a0a0c0;font-size:0.9rem;cursor:pointer}
+nav ul li a:hover{color:#06b6d4}
+
+/* ONE long scrollable page */
+.section{padding:100px 2rem 80px;max-width:900px;margin:0 auto}
+
+.tag{display:inline-block;background:rgba(6,182,212,0.1);color:#06b6d4;font-size:0.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;margin-bottom:1.5rem;border:1px solid rgba(6,182,212,0.3)}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:900px;margin:0 auto;padding:0 2rem}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:1rem}
+h1 span{background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{font-size:1.1rem;color:#a0a0c0;max-width:540px;margin-bottom:2.5rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;padding:.75rem 1.75rem;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;border:none;font-family:inherit;text-decoration:none;display:inline-block}
+.btn-outline{background:transparent;color:#4f3e6d;border:1.5px solid #7c3aed;padding:.72rem 1.75rem}
+
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.75rem;display:block}
+.section-title{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-1px;margin-bottom:1.5rem}
+
+.about-grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.about-img{width:100%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.15));border:1px solid #2a2a40;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.about-text p{color:#a0a0c0;margin-bottom:1rem}
+.about-meta{display:flex;gap:2rem;margin-top:1.5rem}
+.num{font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lbl{font-size:.8rem;color:#a0a0c0}
+
+.skills-box{background:#1a1a2e;border-radius:24px;padding:3rem;border:1px solid #2a2a40}
+.skills-grid{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.skill{display:flex;align-items:center;gap:.5rem;background:#0f0f1a;border:1px solid #2a2a40;padding:.5rem 1rem;border-radius:8px;font-size:.85rem;font-weight:500;transition:border-color .2s}
+.skill:hover{border-color:#7c3aed}
+.dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,#7c3aed,#06b6d4);flex-shrink:0}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:1.5rem}
+.card{background:#1a1a2e;border:1px solid #2a2a40;border-radius:16px;padding:1.75rem;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#7c3aed;transform:translateY(-4px)}
+.card-icon{width:44px;height:44px;background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(6,182,212,0.2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.card p{font-size:.85rem;color:#a0a0c0;margin-bottom:1.25rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+.ctag{background:rgba(124,58,237,0.15);color:#a78bfa;font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(124,58,237,0.3)}
+.card-links{display:flex;gap:1rem}
+.card-links a{font-size:.8rem;font-weight:600;color:#06b6d4;text-decoration:none}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-info p{color:#a0a0c0;margin-bottom:2rem}
+.social-links{display:flex;flex-direction:column;gap:.75rem}
+.social-link{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:#f1f1f5;font-size:.9rem;font-weight:500;padding:.6rem 1rem;border:1px solid #2a2a40;border-radius:8px;transition:border-color .2s}
+.social-link:hover{border-color:#7c3aed;color:#a78bfa}
+form{display:flex;flex-direction:column;gap:1rem}
+input,textarea{width:100%;padding:.75rem 1rem;border:1px solid #2a2a40;border-radius:8px;font-size:.9rem;font-family:inherit;background:#1a1a2e;color:#f1f1f5}
+input:focus,textarea:focus{outline:none;border-color:#7c3aed}
+textarea{resize:vertical;min-height:120px}
+.submit-btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:none;padding:.75rem;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;font-family:inherit}
+
+/* divider between sections */
+.divider{width:60px;height:3px;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:999px;margin:0 auto}
+
+footer{text-align:center;padding:2rem;border-top:1px solid #2a2a40;font-size:.85rem;color:#a0a0c0}
+
+/* fade in */
+.fade{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:640px){
+  .about-grid,.contact-wrap{grid-template-columns:1fr}
+  nav ul{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">gag.</div>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="tag">Open to Opportunities</div>
+  <h1>Hi, I'm <span>Anjani Gopaiah Gali</span><br/>CS Grad &amp; IT Professional.</h1>
+  <p class="subtitle">A passionate fresher with a strong foundation in Java, Spring Boot, and Web Development — ready to build real-world solutions from day one.</p>
+  <div class="hero-btns">
+    <button class="btn" id="btn-work">View My Work</button>
+    <button class="btn btn-outline" id="btn-contact">Get in Touch</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div id="about" class="section fade">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="my_photo.jpg" alt="Anjani Gopaiah Gali" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>
+    </div>
+    <div class="about-text">
+      <span class="section-label">About Me</span>
+      <div class="section-title">CS Graduate ready to make an impact.</div>
+      <p>I'm a Computer Science graduate and IT professional stepping into the industry as a fresher. I enjoy building full-stack applications, exploring cloud technologies, and solving real-world problems through code.</p>
+      <p>Enthusiastic about learning, collaborating on meaningful projects, and growing as a developer every single day ☕.</p>
+      <div class="about-meta">
+        <div><div class="num">CS</div><div class="lbl">Graduate</div></div>
+        <div><div class="num">2+</div><div class="lbl">Projects</div></div>
+        <div><div class="num">5+</div><div class="lbl">Technologies</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div id="skills" class="section fade">
+  <div class="skills-box">
+    <span class="section-label">Skills</span>
+    <div class="section-title">My Tech Stack</div>
+    <div class="skills-grid">
+      <div class="skill"><span class="dot"></span>Java</div>
+      <div class="skill"><span class="dot"></span>Python</div>
+      <div class="skill"><span class="dot"></span>Spring Boot</div>
+      <div class="skill"><span class="dot"></span>MySQL</div>
+      <div class="skill"><span class="dot"></span>HTML &amp; CSS</div>
+      <div class="skill"><span class="dot"></span>JavaScript</div>
+      <div class="skill"><span class="dot"></span>Web Development</div>
+      <div class="skill"><span class="dot"></span>Cloud Computing</div>
+      <div class="skill"><span class="dot"></span>REST APIs</div>
+      <div class="skill"><span class="dot"></span>Git &amp; GitHub</div>
+      <div class="skill"><span class="dot"></span>Machine Learning</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div id="projects" class="section fade">
+  <span class="section-label">Projects</span>
+  <div class="section-title">Things I've Built</div>
+  <div class="projects-grid">
+    <div class="card">
+      <div class="card-icon">🏫</div>
+      <h3>School Management System</h3>
+      <p>A full-stack web app to manage students, teachers, classes, attendance, and grades — streamlining school administration digitally.</p>
+      <div class="card-tags"><span class="ctag">Java</span><span class="ctag">Spring Boot</span><span class="ctag">MySQL</span><span class="ctag">Web Dev</span></div>
+      <div class="card-links"><a href="#">Live ↗</a><a href="#">GitHub ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3>Deepfake Detection ML</h3>
+      <p>A machine learning model that detects AI-generated deepfakes in images and videos, helping combat digital misinformation.</p>
+      <div class="card-tags"><span class="ctag">Python</span><span class="ctag">Machine Learning</span><span class="ctag">Computer Vision</span></div>
+      <div class="card-links"><a href="#">Live ↗</a><a href="#">GitHub ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div id="contact" class="section fade">
+  <span class="section-label">Contact</span>
+  <div class="section-title">Let's Work Together</div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p>I'm actively looking for opportunities. Whether it's a full-time role, internship, or an interesting project — feel free to reach out!</p>
+      <div class="social-links">
+        <a href="mailto:anjanigopaiahgali@gmail.com" class="social-link">📧 anjanigopaiahgali@gmail.com</a>
+        <a href="https://www.linkedin.com/in/anjani-gopaiah-gali-0b6603255" target="_blank" class="social-link">💼 linkedin.com/in/anjani-gopaiah-gali</a>
+        <a href="https://github.com/anjanigopaiah" target="_blank" class="social-link">🐙 github.com/anjanigopaiah</a>
+      </div>
+    </div>
+    <form onsubmit="sendMsg(event)">
+      <input type="text" placeholder="Your Name" required/>
+      <input type="email" placeholder="Your Email" required/>
+      <input type="text" placeholder="Subject"/>
+      <textarea placeholder="Your message..."></textarea>
+      <button type="submit" class="submit-btn">Send Message →</button>
+    </form>
+  </div>
+</div>
+
+<footer><p>Designed &amp; built by Anjani Gopaiah Gali · 2026</p></footer>
+
+<script>
+// Nav smooth scroll
+document.querySelectorAll('nav a').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var id = this.getAttribute('href').replace('#', '');
+    var el = document.getElementById(id);
+    if (el) {
+      var offset = el.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({top: offset, behavior: 'smooth'});
+    }
+  });
+});
+
+// Hero buttons
+document.getElementById('btn-work').addEventListener('click', function() {
+  var el = document.getElementById('projects');
+  var offset = el.getBoundingClientRect().top + window.pageYOffset - 70;
+  window.scrollTo({top: offset, behavior: 'smooth'});
+});
+
+document.getElementById('btn-contact').addEventListener('click', function() {
+  var el = document.getElementById('contact');
+  var offset = el.getBoundingClientRect().top + window.pageYOffset - 70;
+  window.scrollTo({top: offset, behavior: 'smooth'});
+});
+
+// Fade in on scroll
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.fade').forEach(function(el) {
+  observer.observe(el);
+});
+
+// Contact form
+function sendMsg(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('.submit-btn');
+  btn.textContent = 'Message Sent!';
+  btn.style.background = '#16a34a';
+  setTimeout(function() {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+</script>
+</body>
+</html>
